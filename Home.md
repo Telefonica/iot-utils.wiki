@@ -11,10 +11,12 @@ Needs:
 - Easy filter groups of hosts (by example name, type, etc)
 - Easy VPN access
 
+
 ### 1.1.- Requirements
 - No root user for this
 - Compatibility for ZSH friends:<br>
   In general, all in this repository is compatible with zsh shell. I known a difference, with zsh, we don't need launch ". command.sh" when we need to execute and load environments, only to run "command.sh" is sufficient.
+
 
 ### 1.2.- Install basic software
 Launch:
@@ -27,259 +29,161 @@ sudo yum install sshpass -y
 sudo yum install openconnect -y
 # A program for making large letters out of ordinary text
 sudo yum install figlet -y
-# Create python virtual environments
-sudo yum install virtualenv -y
 # Install NetCat utility for Centos/RH 7 and higher
 sudo yum install nmap-ncat -y
 # Install NetCat utility for Centos/RH 6 and lower
 sudo yum install nc -y
+
+# For use OpenStack clients and Ansible, we have two options:
+
+# Installing RPM packages
+# Create python virtual environments
+sudo yum install python-virtualenv -y
+sudo yum install python-virtualenvwrapper -y
+
+# Or installing Python packages (in system Python)
+sudo pip install --upgrade pbr
+sudo pip install --upgrade PyYAML
+sudo pip install --upgrade virtualenv
+sudo pip install --upgrade virtualenvwrapper
+
+# How to update all python packages:
+sudo pip list --outdated | sed 's/(.*//g' | xargs -n1 pip install -U
 ```
 
-### 1.3.- Install Ansible and WinRM
+
+### 1.3.- Install Ansible WinRM and OpenStack client tools (Linux)
 First choose versions
-
-- For Ansible 1.9.6 (obsolete)
+- For Ansible 2.2.0.0 (actual)
 ```
-# Ansible 1.9 version
-ANSIBLE_VERSION=1.9.6
-WINRM_VERSION=0.1.1
+# Ansible 2.2.0.0 version
+ANSIBLE_VERSION=2.2.0.0
+WINRM_VERSION=0.2.1
 ```
-
-- For Ansible 2.0.2.0 (obsolete)
-```
-# Ansible 2.0.2.0 version
-ANSIBLE_VERSION=2.0.2.0
-WINRM_VERSION=0.1.1
-```
-
-- For Ansible 2.1.1.0 (actual)
-```
-# Ansible 2.1.1.0 version
-ANSIBLE_VERSION=2.1.1.0
-WINRM_VERSION=0.2.0
-```
-
 Then install software
 ```
 rm -rf ~/venv-ansible-${ANSIBLE_VERSION}
 virtualenv ~/venv-ansible-${ANSIBLE_VERSION}
 source ~/venv-ansible-${ANSIBLE_VERSION}/bin/activate
+# Update basic Python packages
+pip install --upgrade pip
+pip install --upgrade setuptools
+pip install --upgrade wheel
 # Install Ansible package
 pip install ansible==${ANSIBLE_VERSION}
 # Install WIN RM for work with Windows machines
 pip install pywinrm==${WINRM_VERSION}
 ```
+- Install KILO OpenStack client tools<br>
+  If we will work inside OST environments, we need to install the OpenStack client tools. We have actually KILO supported.
+```
+pip install --upgrade python-cinderclient==1.9.0
+pip install --upgrade python-glanceclient==2.5.0
+pip install --upgrade python-heatclient==1.4.0
+pip install --upgrade python-keystoneclient==3.7.0
+pip install --upgrade python-neutronclient==6.0.0
+pip install --upgrade python-novaclient==6.0.0
+pip install --upgrade python-openstackclient==3.2.0
+pip install --upgrade python-swiftclient==3.1.0
+```
+- Generate python requirements file for backup software versions<br>
+  We recommend to generate the requirements file of this python environment
+```
+# Ansible 2.2.0.0 version
+ANSIBLE_VERSION=2.2.0.0
+WINRM_VERSION=0.2.1
 
-### 1.4.- Install OpenStack client tools
-If we will work inside OST environments, we need to install the OpenStack client tools. We have two options, LIBERTY or KILO, but we recommend LIBERTY
-
-- Install LIBERTY OpenStack (compatible with KILO) client tools
+pip freeze > $HOME/requirements-ansible-${ANSIBLE_VERSION}-OST-kilo.txt
 ```
-pip install --upgrade python-barbicanclient==3.3.0
-pip install --upgrade python-ceilometerclient==1.5.2
-pip install --upgrade python-cinderclient==1.4.0
-pip install --upgrade python-congressclient==1.2.0
-pip install --upgrade python-designateclient==1.5.0
-pip install --upgrade python-glanceclient==1.1.1
-pip install --upgrade python-heatclient==0.8.1
-pip install --upgrade python-ironic-inspector-client==1.2.0
-pip install --upgrade python-ironicclient==0.8.2
-pip install --upgrade python-keystoneclient==1.7.4
-pip install --upgrade python-magnumclient==0.2.1
-pip install --upgrade python-manilaclient==1.4.0
-pip install --upgrade python-mistralclient==1.1.0
-pip install --upgrade python-muranoclient==0.7.3
-pip install --upgrade python-neutronclient==3.1.1
-pip install --upgrade python-novaclient==2.30.2
-pip install --upgrade python-openstackclient==1.7.2
-pip install --upgrade python-saharaclient==0.11.1
-pip install --upgrade python-swiftclient==2.6.0
-pip install --upgrade python-tripleoclient==0.1.1
-pip install --upgrade python-troveclient==1.3.0
-pip install --upgrade python-zaqarclient==0.2.0
-```
-
-- Install KILO OpenStack client tools
-```
-pip install --upgrade python-barbicanclient==3.0.3
-pip install --upgrade python-ceilometerclient==1.1.2
-pip install --upgrade python-cinderclient==1.1.3
-pip install --upgrade python-designateclient==1.1.1
-pip install --upgrade python-glanceclient==0.17.3
-pip install --upgrade python-heatclient==0.4.0
-pip install --upgrade python-ironicclient==0.5.1
-pip install --upgrade python-keystoneclient==1.3.4
-pip install --upgrade python-manilaclient==1.1.0
-pip install --upgrade python-muranoclient==0.5.10
-pip install --upgrade python-neutronclient==2.5.0
-pip install --upgrade python-novaclient==2.23.3
-pip install --upgrade python-openstackclient==1.0.5
-pip install --upgrade python-saharaclient==0.8.0
-pip install --upgrade python-swiftclient==2.4.0
-pip install --upgrade python-troveclient==1.0.9
-```
-
-### 1.5.- Generate python requirements file for backup software versions
-We recommend to generate the requirements file of this python environment
-
-- Launch for Ansible 2.1.1.0 and OST Liberty
-```
-pip freeze > $HOME/requirements-ansible-${ANSIBLE_VERSION}-OST-liberty.txt
-```
-
-- List of requirements file for Ansible 2.1.1.0 and OST Liberty
-```
-cat $HOME/requirements-ansible-2.1.1.0-OST-liberty.txt 
-alembic==0.8.8
-amqp==1.4.9
-ansible==2.1.1.0
-anyjson==0.3.3
-appdirs==1.4.0
-Babel==2.3.4
-backports.ssl-match-hostname==3.5.0.1
-beautifulsoup4==4.5.1
-cachetools==1.1.6
-cffi==1.8.2
-cliff==2.2.0
-cliff-tablib==2.0
-cmd2==0.6.8
-contextlib2==0.5.4
-croniter==0.3.12
-cryptography==1.5
-debtcollector==1.8.0
-decorator==4.0.10
-docker-py==1.7.2
-dogpile.cache==0.6.2
-enum34==1.1.6
-eventlet==0.19.0
-fasteners==0.14.1
-funcsigs==1.0.2
-functools32==3.2.3.post2
-futures==3.0.5
-futurist==0.18.0
-greenlet==0.4.10
-httplib2==0.9.2
-idna==2.1
-ipaddress==1.0.17
-iso8601==0.1.11
-Jinja2==2.8
-jsonpatch==1.14
-jsonpointer==1.10
-jsonschema==2.5.1
-keystoneauth1==2.12.1
-keystonemiddleware==4.9.0
-kombu==3.0.35
-logutils==0.3.3
-lxml==3.6.4
-Mako==1.0.4
-MarkupSafe==0.23
-mistral==2.0.0
-mock==2.0.0
-monotonic==1.2
-msgpack-python==0.4.8
-netaddr==0.7.18
-netifaces==0.10.5
-networkx==1.11
-openstacksdk==0.9.6
-os-client-config==1.21.1
-os-cloud-config==0.4.1
-osc-lib==1.1.0
-oslo.concurrency==3.14.0
-oslo.config==3.17.0
-oslo.context==2.9.0
-oslo.db==4.13.3
-oslo.i18n==3.9.0
-oslo.log==3.16.0
-oslo.messaging==5.10.0
-oslo.middleware==3.19.0
-oslo.serialization==2.13.0
-oslo.service==1.16.0
-oslo.utils==3.16.0
-paramiko==2.0.2
-passlib==1.6.5
-Paste==2.0.3
-PasteDeploy==1.5.2
-pbr==1.10.0
-pecan==1.1.2
-pika==0.10.0
-pika-pool==0.1.3
-ply==3.9
-positional==1.1.1
-prettytable==0.7.2
-pyasn1==0.1.9
-pycadf==2.4.0
-pycparser==2.14
-pycrypto==2.6.1
-pyinotify==0.9.6
-pyOpenSSL==16.1.0
-pyparsing==2.1.9
-python-barbicanclient==4.1.0
-python-ceilometerclient==2.6.1
-python-cinderclient==1.9.0
-python-congressclient==1.2.0
-python-dateutil==2.5.3
-python-designateclient==1.5.0
-python-editor==1.0.1
-python-glanceclient==2.5.0
-python-heatclient==1.4.0
-python-ironic-inspector-client==1.9.0
-python-ironicclient==1.7.0
-python-keystoneclient==3.5.0
-python-magnumclient==0.2.1
-python-manilaclient==1.4.0
-python-mistralclient==2.1.1
-python-muranoclient==0.7.3
-python-neutronclient==6.0.0
-python-novaclient==6.0.0
-python-ntlm3==1.0.2
-python-openstackclient==3.2.0
-python-saharaclient==0.11.1
-python-swiftclient==3.1.0
-python-tripleoclient==0.1.1
-python-troveclient==1.3.0
-python-zaqarclient==0.2.0
-pytz==2016.6.1
-pywinrm==0.2.0
-PyYAML==3.12
-repoze.lru==0.6
-requests==2.11.1
-requests-ntlm==0.3.0
-requestsexceptions==1.1.3
-retrying==1.3.3
-rfc3986==0.4.1
-Routes==2.3.1
-simplegeneric==0.8.1
-simplejson==3.8.2
-singledispatch==3.4.0.3
-six==1.10.0
-SQLAlchemy==1.0.15
-sqlalchemy-migrate==0.10.0
-sqlparse==0.2.1
-stevedore==1.17.1
-tablib==0.11.2
-Tempita==0.5.2
-tooz==1.43.0
-tripleo-common==5.0.0
-unicodecsv==0.14.1
-voluptuous==0.9.3
-waitress==1.0.0
-warlock==1.2.0
-WebOb==1.6.1
-websocket-client==0.37.0
-WebTest==2.0.23
-wrapt==1.10.8
-WSME==0.8.0
-xmltodict==0.10.2
-yaql==1.1.1
-```
-
 - To recreate other python virtual environment
 ```
+# Ansible 2.2.0.0 version
+ANSIBLE_VERSION=2.2.0.0
+WINRM_VERSION=0.2.1
+
 virtualenv ~/venv-ansible-${ANSIBLE_VERSION}
-pip install -r $HOME/requirements-ansible-${ANSIBLE_VERSION}-OST-liberty.txt
+pip install -r $HOME/requirements-ansible-${ANSIBLE_VERSION}-OST-kilo.txt
+```
+- Download requirements file Ansible
+[requirements-ansible-2.2.0.0-OST-kilo.txt](myenvironments/conf/requirements-ansible-2.2.0.0-OST-kilo.txt)
+
+
+### 1.4.- Install Ansible WinRM and OpenStack client tools (Windows with CygWin)
+We need to use Python version 2.7.12 and architecture x86. With CygWin we use own Python installation, but we can have a Windows Python installation (https://www.python.org/ftp/python/2.7.12/python-2.7.12.msi)
+- Install CygWin: https://cygwin.com/setup-x86_64.exe (mininal install)
+- Setup Cygwin64 Terminal ICON<br>
+  Check execute this program as Administrator
+- Disable access to Windows Python installation<br>
+  Enter in a Cygwin64 session
+```
+echo $'PATH=$(echo $PATH | tr \':\' \'\\n\' | grep -v "/cygdrive/.*/Python27" | paste -sd:)' >> .bash_profile
+exit
+```
+- Install base packages<br>
+  Enter in a Cygwin64 session
+```
+curl https://cygwin.com/setup-x86_64.exe -o setup-x86_64.exe
+./setup-x86_64.exe -q --packages python python-devel python-setuptools openssl-devel libffi-devel gcc-g++
+exit
+
+# Description packages
+# python: Python language interpreter
+# python-devel: Python language interpreter
+# python-setuptools: Python package management tool
+# openssl-devel: A general purpose cryptography toolkit with TLS implementation (development)
+# libffi-devel: Portable foreign function interface library
+# gcc-g++: GNU Compiler Collection (C++)
+```
+- Install Python packages<br>
+  Enter in a Cygwin64 session
+```
+easy_install-2.7 pip
+pip install --upgrade pip
+pip install --upgrade setuptools
+pip install --upgrade wheel
+pip install virtualenv
+exit
+```
+- Install final software<br>
+  Enter in a Cygwin64 session
+```
+# Information of outdated Python packages
+pip list --format=columns --outdated
+
+# Workaround to compile with gcc (u_int header type unknown)
+export CFLAGS="-D_DEFAULT_SOURCE"
+# Ansible 2.2.0.0 version
+ANSIBLE_VERSION=2.2.0.0
+WINRM_VERSION=0.2.1
+
+rm -rf ~/venv-ansible-${ANSIBLE_VERSION}
+virtualenv ~/venv-ansible-${ANSIBLE_VERSION}
+source ~/venv-ansible-${ANSIBLE_VERSION}/bin/activate
+pip install --upgrade pip
+pip install --upgrade setuptools
+pip install --upgrade wheel
+# Install Ansible package
+pip install ansible==${ANSIBLE_VERSION}
+# Install WIN RM for work with Windows machines
+pip install pywinrm==${WINRM_VERSION}
+
+pip install --upgrade python-cinderclient==1.9.0
+pip install --upgrade python-glanceclient==2.5.0
+pip install --upgrade python-heatclient==1.4.0
+pip install --upgrade python-keystoneclient==3.7.0
+pip install --upgrade python-neutronclient==6.0.0
+pip install --upgrade python-novaclient==6.0.0
+pip install --upgrade python-openstackclient==3.2.0
+pip install --upgrade python-swiftclient==3.1.0
+
+pip freeze > $HOME/requirements-ansible-${ANSIBLE_VERSION}-OST-kilo.txt
+
+# Show list of installed packages
+cygcheck -c
 ```
 
-### 1.6.- Install PyCharm IDE Python develop environment
+
+### 1.5.- Install PyCharm IDE Python develop environment
 With no root user
 ```
 mkdir -p $HOME/software
@@ -289,37 +193,8 @@ cd $HOME
 tar xvfz software/xvfz pycharm-community-5.0.4.tar.gz
 ```
 
-### 1.7.- Fix Ansible bug https://github.com/ansible/ansible/issues/14438 for Ansible 2.0.2.0
-The problem: If a role is skipped due to failed conditional, the role's dependencies are skipped in subsequent calls
 
-####1.7.1.- Apply the [ansible.patch14438](patchs/ansible.patch14438.patch)
-- Test python version and location that you used
-```
-python --version
-which python
-```
-- Test Ansible version (check that is 2.0.2.0)
-```
-ansible --version
-```
-- Download
-```
-cd <anydirectory>
-wget -N https://raw.github.com/Telefonica/iot-utils/develop/patchs/ansible.patch14438.patch
-```
-- Apply patch automatically (one option)
-```
-cd $(python -c 'import os; import importlib; module = importlib.import_module("ansible"); print os.path.dirname(module.__file__)')
-sudo patch -p0 < <anydirectory>/ansible.patch14438.patch
-```
-- Apply patch manually (other option)
-```
-cd $(python -c 'import os; import importlib; module = importlib.import_module("ansible"); print os.path.dirname(module.__file__)')
-Edit the file playbook/block.py and delete the lines specified in the patch file (from line 271, delete three lines)
-Edit the file playbook/role/__init__.py and delete the lines specified in the patch file (from line 118, delete ten lines)
-```
-
-### 1.8.- Howto install myenvironments tools
+### 1.6.- Howto install myenvironments tools
 Launch:
 ```
 cd $HOME
@@ -329,7 +204,7 @@ cp -rp iot-utils/tools $HOME
 rm -rf iot-utils
 ```
 
-### 1.9.- Configure
+### 1.7.- Configure
 Read and apply all related task in: `$HOME/myenvironments/conf`
 ```
 bashrcconfignoroot.cnf.template
@@ -343,35 +218,44 @@ vpnconnect.info
 ```
 As final step we need to ensure that all session terminals are close, and open new terminals
 
-### 1.10.- Start and howto use
+### 1.8.- Start and howto use
 
-#### 1.10.1.- Generate host lists of VMWARE environments (VMWARE envs only useful specific for IOT, not use for others)
+#### 1.8.1.- Generate host lists of VMWARE environments (VMWARE envs only useful specific for IOT, not use for others)
 Launch:
 `noostservers.sh`
 The host lists are stored at `$HOME/myenvironments/envs/iotenvNOOST_*.hosts`
-#### 1.10.2.- Generate host lists of OST environments
+#### 1.8.2.- Generate host lists of OST environments
 Launch:
 `ostservers.sh`
 The host lists are stored at `$HOME/myenvironments/envs/iotenvOST_*.hosts`
 
-#### 1.10.3.- Use of SSH access to hosts
+#### 1.8.3.- Use of SSH access to hosts
 Launch:
 `sshaccess.sh`
 
-#### 1.10.4.- Manually configure openstack environments
-- For EPG launch (Selecting desired tenant, and green color):
-  ```. openstackenvEPG.sh```
-- For PREDSN launch (blue color):
-  ```. openstackenvPREDSN.sh```
-- For PRODSN launch (red color... Warning!!!):
-  ```. openstackenvPRODSN.sh```
-- Clear current environment:
-  ```. openstackenvCLEAR.sh```
+#### 1.8.4.- Configure openstack environments
+Launch:
+```
+. openstackenv<EPG|DSNAH|PREDSN|PRODSN>.sh
+```
+Or
+```
+source openstackenv<EPG|DSNAH|PREDSN|PRODSN>.sh
+```
 
-### 1.10.5.- Manage VPNs
-To manage VPNs we can use vpnconnect.sh. Howto use and help, launch: `vpnconnect.sh` whitout parameters
+Clear current environment:
+```
+. openstackenvCLEAR.sh
+```
+Or
+```
+source openstackenvCLEAR.sh
+```
 
-### 1.10.6.- Use PyCharm IDE
+### 1.8.5.- Manage VPNs
+To manage VPNs we can use vpnconnect.sh. Howto use and help, launch: `vpnconnect.sh` without parameters
+
+### 1.8.6.- Use PyCharm IDE
 The first time we need to execute PyCharm IDE from startup script (as no root user):
 ```
 cd $HOME/pycharm-community-5.0.4/bin
@@ -381,8 +265,7 @@ After, we close PyCharm IDE, and automatically PyCharm IDe creates a desktop men
 
 
 ## 2.- Tools
-We have tools for work better. These tools are not robust (by now), then you need to modify it to work properly (Ex. paths).
-
+We have tools for work better. These tools are not robust (by now), then you need to modify it to work properly (Ex. paths)<br>
 Stored at $HOME/tools
 ```
 # Show diffs (Version X.Y.Z and commit number/release number) of RPMs between Git and RPM installed machines
@@ -434,9 +317,11 @@ updateiotansible.sh
 ## 3.- Windows and PowerShell
 We can configure any Windows host to easy access with ssh and work with Windows console and PowerShell
 
-### 3.1.- Microsoft has finally integrated into Windows openssh. To install it, follow the steps:
+### 3.1.- Microsoft has finally integrated into Windows openssh
+To install it, follow the steps:
 
-- Download a copy of Win-OpenSSH from https://github.com/PowerShell/Win32-OpenSSH.<br>The last is here: https://github.com/PowerShell/Win32-OpenSSH/releases/download/4_5_2016/OpenSSH-Win64.zip
+- Download a copy of Win-OpenSSH from https://github.com/PowerShell/Win32-OpenSSH
+- The last is here: https://github.com/PowerShell/Win32-OpenSSH/releases/download/4_5_2016/OpenSSH-Win64.zip
 
 - Unzip inside folder C:\openssh
 
@@ -449,13 +334,12 @@ cd C:\openssh
 ```
 
 - If Windows Firewall is activated:
-Open a port for the SSH server in Windows Firewall:
+Open a port for the SSH server in Windows Firewall:<br>
 Either run the following PowerShell command (Windows 8 and 2012 or newer only), as the Administrator:
 ```
 New-NetFirewallRule -Protocol TCP -LocalPort 22 -Direction Inbound -Action Allow -DisplayName SSHD
 ```
-or go to Control Panel > System and Security > Windows Firewall > Advanced Settings > Inbound Rules and add a new rule for port 22.
-
+or go to Control Panel > System and Security > Windows Firewall > Advanced Settings > Inbound Rules and add a new rule for port 22.<br>
 NOTE: New-NetFirewallRule is for servers only. If you're on a workstation try:
 ```
 netsh advfirewall firewall add rule name='SSH Port' dir=in action=allow protocol=TCP localport=22
@@ -482,17 +366,18 @@ Make the service start on boot (PowerShell):
 Set-Service sshd -StartupType Automatic
 ```
 Or manually:
-Start the service and/or configure automatic start:
-Go to Control Panel > System and Security > Administrative Tools and open Services. Locate SSHD service.
-If you want the server to start automatically when your machine is started: Go to Action > Properties. In the Properties dialog, change Startup type to Automatic and confirm.
-Start the SSHD service by clicking the Start the service.
+- Start the service and/or configure automatic start:
+- Go to Control Panel > System and Security > Administrative Tools and open Services. Locate SSHD service.
+- If you want the server to start automatically when your machine is started: Go to Action > Properties.
+- In the Properties dialog, change Startup type to Automatic and confirm.
+- Start the SSHD service by clicking the Start the service.
 
-- In your Windows account profile folder (typically in C:\Users\username\.ssh)
-Create the .ssh folder (for the authorized_keys file) in your Windows account profile folder (typically in C:\Users\username\.ssh).
-Do not change permissions for the .ssh and the authorized_keys.
-Configure authorized_keys file and store the PEM file in .ssh folder.
+In your Windows account profile folder (typically in C:\Users\username\.ssh):
+- Create the .ssh folder (for the authorized_keys file) in your Windows account profile folder (typically in C:\Users\username\.ssh).
+- Do not change permissions for the .ssh and the authorized_keys.
+- Configure authorized_keys file and store the PEM file in .ssh folder.
 
-- Test ssh connection
+* Test ssh connection
 ```
 Enter in Windows console
 ssh user@winmachine
@@ -545,8 +430,7 @@ Restart-Computer
 
 
 ## 4.- Operation process
-Inside iot-utils/operations we store processes to operate systems.
-By now, exists the following:
+Inside iot-utils/operations we store processes to operate systems. By now, exists the following:
 ```
 bin/changeloglevelnginx.sh
 ```
@@ -822,5 +706,4 @@ In the future we realize these tools more simple and efficient that current tool
 
 
 ## 6.- Enjoy it...
-
 
