@@ -55,12 +55,11 @@ sudo pip list --outdated | sed 's/(.*//g' | xargs -n1 pip install -U
 
 ### 1.3.- Install Ansible WinRM and OpenStack client tools (Linux)
 First choose versions
-- For Ansible 2.2.0.0 (actual)
+- For Ansible 2.3.2.0 and WinRM 0.2.2 (actual)
 
 ```
-# Ansible 2.2.0.0 version
-ANSIBLE_VERSION=2.2.0.0
-WINRM_VERSION=0.2.1
+ANSIBLE_VERSION=2.3.2.0
+WINRM_VERSION=0.2.2
 ```
 
 Then install software
@@ -83,29 +82,28 @@ pip install pywinrm==${WINRM_VERSION}
   If we will work inside OST environments, we need to install the OpenStack client tools. We have actually KILO supported.
 
 ```
-pip install --upgrade python-cinderclient==1.9.0
-pip install --upgrade python-glanceclient==2.5.0
-pip install --upgrade python-heatclient==1.6.1
-pip install --upgrade python-keystoneclient==3.8.0
-pip install --upgrade python-neutronclient==6.0.0
-pip install --upgrade python-novaclient==6.0.0
-pip install --upgrade python-openstackclient==3.4.1
-pip install --upgrade python-swiftclient==3.2.0
-pip install --upgrade python-designateclient==2.3.0
-pip install --upgrade python-ironicclient==1.8.0
-pip install --upgrade python-magnumclient==2.3.1
-pip install --upgrade python-mistralclient==2.1.2
-pip install --upgrade python-troveclient==2.6.0
-pip install --upgrade shade==1.13.2
+pip install --upgrade python-cinderclient
+pip install --upgrade python-glanceclient
+pip install --upgrade python-heatclient
+pip install --upgrade python-keystoneclient
+pip install --upgrade python-neutronclient
+pip install --upgrade python-novaclient
+pip install --upgrade python-openstackclient
+pip install --upgrade python-swiftclient
+pip install --upgrade python-designateclient
+pip install --upgrade python-ironicclient
+pip install --upgrade python-magnumclient
+pip install --upgrade python-mistralclient
+pip install --upgrade python-troveclient
+pip install --upgrade shade
 ```
 
 - Generate python requirements file for backup software versions<br>
   We recommend to generate the requirements file of this python environment
 
 ```
-# Ansible 2.2.0.0 version
-ANSIBLE_VERSION=2.2.0.0
-WINRM_VERSION=0.2.1
+ANSIBLE_VERSION=2.3.2.0
+WINRM_VERSION=0.2.2
 
 pip freeze > $HOME/requirements-ansible-${ANSIBLE_VERSION}-OST-kilo.txt
 ```
@@ -113,16 +111,12 @@ pip freeze > $HOME/requirements-ansible-${ANSIBLE_VERSION}-OST-kilo.txt
 - To recreate other python virtual environment
 
 ```
-# Ansible 2.2.0.0 version
-ANSIBLE_VERSION=2.2.0.0
-WINRM_VERSION=0.2.1
+ANSIBLE_VERSION=2.3.2.0
+WINRM_VERSION=0.2.2
 
 virtualenv ~/venv-ansible-${ANSIBLE_VERSION}
 pip install -r $HOME/requirements-ansible-${ANSIBLE_VERSION}-OST-kilo.txt
 ```
-
-- Download requirements file Ansible
-[requirements-ansible-2.2.0.0-OST-kilo.txt](myenvironments/conf/requirements-ansible-2.2.0.0-OST-kilo.txt)
 
 
 ### 1.4.- Install Ansible WinRM and OpenStack client tools (Windows with CygWin)
@@ -176,9 +170,8 @@ pip list --format=columns --outdated
 
 # Workaround to compile with gcc (u_int header type unknown)
 export CFLAGS="-D_DEFAULT_SOURCE"
-# Ansible 2.2.0.0 version
-ANSIBLE_VERSION=2.2.0.0
-WINRM_VERSION=0.2.1
+ANSIBLE_VERSION=2.3.2.0
+WINRM_VERSION=0.2.2
 
 rm -rf ~/venv-ansible-${ANSIBLE_VERSION}
 virtualenv ~/venv-ansible-${ANSIBLE_VERSION}
@@ -191,20 +184,20 @@ pip install ansible==${ANSIBLE_VERSION}
 # Install WIN RM for work with Windows machines
 pip install pywinrm==${WINRM_VERSION}
 
-pip install --upgrade python-cinderclient==1.9.0
-pip install --upgrade python-glanceclient==2.5.0
-pip install --upgrade python-heatclient==1.6.1
-pip install --upgrade python-keystoneclient==3.8.0
-pip install --upgrade python-neutronclient==6.0.0
-pip install --upgrade python-novaclient==6.0.0
-pip install --upgrade python-openstackclient==3.4.1
-pip install --upgrade python-swiftclient==3.2.0
-pip install --upgrade python-designateclient==2.3.0
-pip install --upgrade python-ironicclient==1.8.0
-pip install --upgrade python-magnumclient==2.3.1
-pip install --upgrade python-mistralclient==2.1.2
-pip install --upgrade python-troveclient==2.6.0
-pip install --upgrade shade==1.13.2
+pip install --upgrade python-cinderclient
+pip install --upgrade python-glanceclient
+pip install --upgrade python-heatclient
+pip install --upgrade python-keystoneclient
+pip install --upgrade python-neutronclient
+pip install --upgrade python-novaclient
+pip install --upgrade python-openstackclient
+pip install --upgrade python-swiftclient
+pip install --upgrade python-designateclient
+pip install --upgrade python-ironicclient
+pip install --upgrade python-magnumclient
+pip install --upgrade python-mistralclient
+pip install --upgrade python-troveclient
+pip install --upgrade shade
 
 pip freeze > $HOME/requirements-ansible-${ANSIBLE_VERSION}-OST-kilo.txt
 
@@ -783,7 +776,7 @@ Then we execute two steps:
 - Backup of all databases '^sth_'
 
 ```
-/STHbackupdbs.sh --done
+./STHbackupdbs.sh --done
 ```
 
 #### 5.2.2.- Tools for MongoDB versions 3.3.x and higher
@@ -796,7 +789,7 @@ We show step by step howto create a virtual machine image for OpenStack. We will
 - Create new machine as:
 
 ```
-Name: Centos7.3-1611-20170515
+Name: Centos7.3-1611-20170705
 Linux RedHat 64 bits
 512Mb RAM
 1CPU
@@ -827,7 +820,7 @@ Date Madrid with NTP
 
 - Language support add Español España
 
-- Keyboard add Spanish Castillian and configure to first keyboard
+- Keyboard add Spanish Castillian Winkeys and configure to first keyboard
 
 - Installation destination -> Done
 
@@ -883,7 +876,7 @@ yum clean all && rm -rf /var/lib/yum/yumdb && rm -rf /var/lib/yum/history && rpm
 dd if=/dev/zero | pv | dd of=/bigemptyfile bs=4096k || sync && sleep 1 && sync && rm -rf /bigemptyfile
 
 # Reduce image
-VBoxManage modifymedium "D:\VMs\Centos7.3-1611-20170515\Centos7.3-1611-20170515.vdi" --compact
+VBoxManage modifymedium "D:\VMs\Centos7.3-1611-20170705\Centos7.3-1611-20170705.vdi" --compact
 
 # For Centos7-1611, for our particular purposes, we update all packages. We can skip this step for reduce image size
 yum -y update
@@ -893,7 +886,7 @@ yum clean all && rm -rf /var/lib/yum/yumdb && rm -rf /var/lib/yum/history && rpm
 dd if=/dev/zero | pv | dd of=/bigemptyfile bs=4096k || sync && sleep 1 && sync && rm -rf /bigemptyfile
 
 # Reduce image
-VBoxManage modifymedium "D:\VMs\Centos7.3-1611-20170515\Centos7.3-1611-20170515.vdi" --compact
+VBoxManage modifymedium "D:\VMs\Centos7.3-1611-20170705\Centos7.3-1611-20170705.vdi" --compact
 
 # Create standard net interface
 echo 'DEVICE="eth0"
@@ -948,17 +941,17 @@ GRUB_CMDLINE_LINUX="crashkernel=auto console=tty0 console=ttyS0,115200n8 vconsol
 grub2-mkconfig -o /boot/grub2/grub.cfg
 
 # Set keymap and model
-localectl set-keymap es,us pc105
-localectl set-x11-keymap es,us pc105
-localectl set-keymap es,us pc105
-localectl set-x11-keymap es,us pc105
+localectl set-keymap es-winkeys,us pc105
+localectl set-x11-keymap es-winkeys,us pc105
+localectl set-keymap es-winkeys,us pc105
+localectl set-x11-keymap es-winkeys,us pc105
 
 localectl status
 ---
    System Locale: LANG=en_US.UTF-8
-       VC Keymap: es,us
+       VC Keymap: es-winkeys,us
 VC Toggle Keymap: pc105
-      X11 Layout: es,us
+      X11 Layout: es-winkeys,us
        X11 Model: pc105
 ---
 
@@ -983,7 +976,7 @@ yum clean all && rm -rf /var/lib/yum/yumdb && rm -rf /var/lib/yum/history && rpm
 dd if=/dev/zero | pv | dd of=/bigemptyfile bs=4096k || sync && sleep 1 && sync && rm -rf /bigemptyfile
 
 # Reduce image
-VBoxManage modifymedium "D:\VMs\Centos7.3-1611-20170515\Centos7.3-1611-20170515.vdi" --compact
+VBoxManage modifymedium "D:\VMs\Centos7.3-1611-20170705\Centos7.3-1611-20170705.vdi" --compact
 
 # To enter with sysadmin remotely, after first reboot (cloud-init disable all password autentication for all users)
 Edit /etc/ssh/sshd_config
@@ -1006,7 +999,7 @@ Edit /etc/cloud/cloud.cfg
 Uncomment
 ssh_pwauth:   0
 
-# Clean cloud-init data created
+# Clean data created and cloud-init
 userdel -r cloud-user
 rm -f /etc/sudoers.d/90-cloud-init-users /etc/group- /etc/gshadow- /etc/passwd- /etc/shadow-
 rm -rf /var/lib/cloud
@@ -1020,31 +1013,29 @@ rm -f /var/log/messages*
 yum clean all && rm -rf /var/lib/yum/yumdb && rm -rf /var/lib/yum/history && rpm -vv --rebuilddb
 dd if=/dev/zero | pv | dd of=/bigemptyfile bs=4096k || sync && sleep 5 && sync && rm -rf /bigemptyfile
 
-# Reduce image
-VBoxManage modifymedium "D:\VMs\Centos7.3-1611-20170515\Centos7.3-1611-20170515.vdi" --compact
-
 # Clean history
 rm -f /root/.bash_history
 rm -f /home/sysadmin/.bash_history
 cat /dev/null > /home/sysadmin/.bash_history && cat /dev/null > /root/.bash_history && history -c
+sync
 
 # WARN: Shutdown machine, not reboot......
 shutdown -h now
 
+# Reduce image
+VBoxManage modifymedium "D:\VMs\Centos7.3-1611-20170705\Centos7.3-1611-20170705.vdi" --compact
+
 # From outside of VirtualBox (we use Cygwin)
 
-# Reduce image
-VBoxManage modifymedium "D:\VMs\Centos7.3-1611-20170515\Centos7.3-1611-20170515.vdi" --compact
-
 # Convert your virtual box image to raw format
-VBoxManage clonehd "D:\VMs\Centos7.3-1611-20170515\Centos7.3-1611-20170515.vdi" "D:\compartido\Centos7.3-1611-20170515.raw" --format raw
+VBoxManage clonehd "D:\VMs\Centos7.3-1611-20170705\Centos7.3-1611-20170705.vdi" "D:\compartido\Centos7.3-1611-20170705.raw" --format raw
 
 # In other VM with Centos 7 with shared folder "D:\compartido"
 yum install kvm qemu-img
 yum install libguestfs-tools
 
 # Convert the image to qcow2 format
-qemu-img convert -f raw /media/sf_compartido/Centos7.3-1611-20170515.raw -O qcow2 /media/sf_compartido/Centos7.3-1611-20170515.qcow2 && rm -f /media/sf_compartido/Centos7.3-1611-20170515.raw
+qemu-img convert -f raw /media/sf_compartido/Centos7.3-1611-20170705.raw -O qcow2 /media/sf_compartido/Centos7.3-1611-20170705.qcow2 && rm -f /media/sf_compartido/Centos7.3-1611-20170705.raw
 
 # For edit images... Skip this if we don't need
 # export LIBGUESTFS_BACKEND=direct
@@ -1058,12 +1049,13 @@ guestmount -a /var/lib/libvirt/images/xenserver.qcow2 -m /dev/sda1 /mnt
 
 - Upload to openstack (we use http://telefonica.github.io/iot-utils/)
 Goto tenant (with OST client tools in cygwin)
-. venv-ansible-2.2.0.0/bin/activate
+. venv-ansible-2.3.2.0/bin/activate
 . openstackEPG.sh
-(venv-ansible-2.2.0.0) [admin@caprica ~][...]-[...]$
+(venv-ansible-2.3.2.0) [admin@caprica ~][...]-[...]$
 
-openstack image create Centos7.3-1611-20170515 --disk-format qcow2 --file "D:\compartido\Centos7.3-1611-20170515.qcow2"
+openstack image create Centos7.3-1611-20170705 --disk-format qcow2 --file "D:\compartido\Centos7.3-1611-20170705.qcow2"
 ```
 
 
 ## 7.- Enjoy it...
+
